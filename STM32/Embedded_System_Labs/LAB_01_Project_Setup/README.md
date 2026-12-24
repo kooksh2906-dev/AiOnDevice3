@@ -16,9 +16,12 @@ STM32CubeMX에서 NUCLEO-F411RE 프로젝트를 구성하고 STM32CubeIDE에서 
 
 ## 코드 및 설정
 
-- [main.c](Core/Src/main.c): 원문의 사용자 코드가 들어갈 위치를 CubeIDE 형식에 맞춘 **복원 템플릿**입니다.
-- [setting.md](setting.md): 확인된 설정과 확인이 필요한 항목을 구분합니다.
-- 원문에는 전체 `main.c`, `.ioc`, 생성된 초기화 코드와 실제 설정값이 없습니다. 템플릿의 `#error`는 빠진 생성 코드를 확인하기 전 실수로 완성본처럼 빌드하지 않도록 한 표시입니다. 해당 파일만으로는 빌드하거나 동일 실습을 재현할 수 없습니다.
+- [main.c](Core/Src/main.c)
+  - `aTxBuffer`에 UART 송신 문자열을 저장하고, `nbtime`으로 출력 횟수를 관리합니다.
+  - `HAL_TIM_Base_Start_IT(&htim2)`로 TIM2 인터럽트를 시작합니다.
+  - `HAL_TIM_PeriodElapsedCallback()`에서 `sprintf()`와 `strlen()`을 사용해 메시지를 생성하고, `huart2`와 `HAL_UART_Transmit()`으로 USART2 송신을 수행합니다.
+  - `tim.h`, `usart.h`, `gpio.h`는 주변장치별 소스·헤더를 별도로 생성한 구성을 기준으로 참조합니다.
+- [setting.md](setting.md): 사용한 도구와 주변장치, CubeMX·터미널 설정에서 확인할 항목과 실습 절차를 정리합니다.
 
 ## 핵심 학습 포인트
 
