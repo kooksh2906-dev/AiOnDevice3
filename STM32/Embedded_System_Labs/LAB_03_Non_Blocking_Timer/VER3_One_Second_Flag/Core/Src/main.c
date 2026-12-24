@@ -59,8 +59,7 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  while (1)
-  {
+  while (1){
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -70,22 +69,17 @@ int main(void)
 }
 
 /* USER CODE BEGIN 4 */
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
-{
-  if (htim->Instance == TIM2)
-  {
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
+  if (htim->Instance == TIM2){
     timertick++;
-    if (timertick % 1000 == 0)
-    {
+    if (timertick % 1000 == 0){
       one_second_flag = ONE_SECOND_ELAPSED; /* 1초 이벤트 처리 요청 */
     }
   }
 }
 
-void timertick_process(void)
-{
-  if (one_second_flag == ONE_SECOND_ELAPSED)
-  {
+void timertick_process(void){
+  if (one_second_flag == ONE_SECOND_ELAPSED){
     HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
     /* 이벤트 중복 또는 읽기·초기화 사이 새 이벤트는 유실될 수 있습니다. */
     one_second_flag = ONE_SECOND_WAITING;

@@ -52,8 +52,7 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  while (1)
-  {
+  while (1){
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -63,8 +62,7 @@ int main(void)
 }
 
 /* USER CODE BEGIN 4 */
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
-{
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
   /* 원문과 같이 인스턴스 구분 없이 콜백에서 LED를 전환합니다. */
   HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
 }

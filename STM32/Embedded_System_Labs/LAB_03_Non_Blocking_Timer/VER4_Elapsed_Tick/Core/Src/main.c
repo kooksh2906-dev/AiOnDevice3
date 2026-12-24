@@ -54,8 +54,7 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  while (1)
-  {
+  while (1){
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -65,22 +64,18 @@ int main(void)
 }
 
 /* USER CODE BEGIN 4 */
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
-{
-  if (htim->Instance == TIM2)
-  {
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
+  if (htim->Instance == TIM2){
     timertick++;
   }
 }
 
-void timertick_process(void)
-{
+void timertick_process(void){
   static uint32_t last_tick = 0;
   uint32_t current_tick = timertick; /* 비교에 사용할 틱을 한 번 읽습니다. */
 
   /* 부호 없는 차이로 경과 시간을 계산하여 정확한 배수 틱을 놓쳐도 처리합니다. */
-  if ((uint32_t)(current_tick - last_tick) >= 1000U)
-  {
+  if ((uint32_t)(current_tick - last_tick) >= 1000U){
     last_tick = current_tick; /* 늦어진 경우 현재 시점부터 다시 계산합니다. */
     HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
   }

@@ -57,8 +57,7 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  while (1)
-  {
+  while (1){
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -68,25 +67,20 @@ int main(void)
 }
 
 /* USER CODE BEGIN 4 */
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
-{
-  if (htim->Instance == TIM2)
-  {
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
+  if (htim->Instance == TIM2){
     timertick++; /* TIM2의 1ms 주기마다 증가합니다. */
   }
 }
 
-void timertick_process(void)
-{
+void timertick_process(void){
   static uint32_t last_tick = 0;
 
   /* 같은 틱을 여러 번 처리하지 않습니다. */
-  if (timertick != last_tick)
-  {
+  if (timertick != last_tick){
     last_tick = timertick;
     /* 정확한 배수 틱을 놓치면 해당 LED 전환도 놓칠 수 있습니다. */
-    if ((timertick > 0) && (timertick % 1000 == 0))
-    {
+    if ((timertick > 0) && (timertick % 1000 == 0)){
       HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
     }
   }

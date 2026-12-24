@@ -46,8 +46,7 @@ int main(void)
   /* USER CODE END 2 */
 
   /* USER CODE BEGIN WHILE */
-  while (1)
-  {
+  while (1){
     /* USER CODE END WHILE */
     /* USER CODE BEGIN 3 */
   }
@@ -55,8 +54,7 @@ int main(void)
 }
 
 /* USER CODE BEGIN 4 */
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
-{
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
   /* 실습 원문은 타이머 인스턴스 구분 없이 콜백에서 UART를 송신합니다.
    * htim은 원문의 동작을 유지하기 위해 추가 필터 없이 둡니다.
    * 폴링 송신과 서식 처리는 ISR 체류 시간을 늘릴 수 있습니다. */
