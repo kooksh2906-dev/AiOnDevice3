@@ -19,7 +19,7 @@ TIM2의 주기 경과 인터럽트와 HAL Callback을 사용해 LD2를 제어합
 |---|---|---|
 | VER1 | 약 1초 주기 TIM2 콜백에서 LD2 토글 | [main.c](VER1_Timer_Callback/Core/Src/main.c) |
 | VER2 | 약 1ms 주기의 `timertick`을 메인 루프에서 확인 | [main.c](VER2_Tick_Polling/Core/Src/main.c) |
-| VER3 | 콜백에서 1초 플래그를 설정하고 메인 루프에서 처리 | [main.c](VER3_One_Second_Flag/Core/Src/main.c) |
+| VER3 | enum으로 정의한 1초 플래그를 콜백에서 설정하고 메인 루프에서 처리 | [main.c](VER3_One_Second_Flag/Core/Src/main.c) |
 | VER4 | 틱 스냅샷과 경과 시간 차이를 활용한 별도 개선 예제 | [main.c](VER4_Elapsed_Tick/Core/Src/main.c) |
 
 각 `main.c`는 `tim.h`의 `htim2`, `MX_TIM2_Init()`과 `gpio.h`의 `MX_GPIO_Init()`을 참조하는 주변장치별 파일 구성입니다. VER2–4의 `timertick`은 인터럽트와 메인 루프가 공유하며, `timertick_process()`는 메인 루프에서 LED 처리 조건을 확인합니다. [setting.md](setting.md)에서 타이머 주기 계산과 CubeMX 설정을 정리합니다.

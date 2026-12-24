@@ -11,6 +11,11 @@
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
+typedef enum
+{
+	ONE_SECOND_WAITING = 0, /* 1초 이벤트가 아직 발생하지 않은 상태 */
+	ONE_SECOND_ELAPSED      /* 1초 이벤트 처리 대기 상태 */
+} OneSecondFlag;
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
@@ -24,7 +29,7 @@
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN PV */
 volatile uint32_t timertick = 0;
-volatile uint32_t _1sec_tick = 0;
+volatile OneSecondFlag one_second_flag = ONE_SECOND_WAITING;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -73,18 +78,18 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
     timertick++;
     if (timertick % 1000 == 0)
     {
-      _1sec_tick = 1; /* 1초 이벤트가 발생했음을 알립니다. */
+      one_second_flag = ONE_SECOND_ELAPSED; /* 1초 이벤트 처리 요청 */
     }
   }
 }
 
 void timertick_process(void)
 {
-  if (_1sec_tick == 1)
+  if (one_second_flag == ONE_SECOND_ELAPSED)
   {
     HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
     /* 이벤트 중복 또는 읽기·초기화 사이 새 이벤트는 유실될 수 있습니다. */
-    _1sec_tick = 0;
+    one_second_flag = ONE_SECOND_WAITING;
   }
 }
 /* USER CODE END 4 */
