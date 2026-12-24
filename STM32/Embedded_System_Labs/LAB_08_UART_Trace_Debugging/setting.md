@@ -5,7 +5,7 @@
 - USART2 Asynchronous 모드, TX/RX 실제 연결 및 USART2 Global Interrupt를 설정합니다.
 - `USART2_IRQHandler()`가 `HAL_UART_IRQHandler(&huart2)`에, TIM2 IRQ가 `HAL_TIM_IRQHandler(&htim2)`에 연결되는지 확인합니다.
 - TIM2는 1ms Update Event를 사용합니다. TIM2 입력이 100MHz일 때 PSC 99·ARR 999는 1ms이나, 실제 클럭 경로 및 당시 `.ioc`는 확인되지 않았습니다.
-- 터미널 Baud rate·데이터 길이·패리티·정지 비트를 실제 USART2 설정과 일치시키고 Enter 송신값을 CR로 설정합니다. Backspace는 VER3에서 BS와 DEL을 처리합니다.
+- 터미널 Baud rate·데이터 길이·패리티·정지 비트를 실제 USART2 설정과 일치시키고 Enter 송신값을 CR로 설정합니다. Backspace는 원문 한 글자 처리 방식에 따라 BS를 사용합니다. DEL은 별도로 처리하지 않습니다.
 
 ## printf와 생성 파일
 

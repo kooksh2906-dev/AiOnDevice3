@@ -32,12 +32,15 @@
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN PV */
 volatile uint32_t timertick = 0;
+static bool is_tron = false;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 /* USER CODE BEGIN PFP */
 void trace_process(void);
+void trchar_chk(uint8_t ch, uint8_t *cmd, uint8_t *len, bool *complete);
+void trcmd_chk(uint8_t cmd, bool *complete);
 void timertick_process(void);
 /* USER CODE END PFP */
 
@@ -88,54 +91,57 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 	}
 }
 
-void trace_process(void){
-	uint8_t data;
-	static uint8_t cmd;
-	static bool has_cmd = false;
-
-	if(!usart2_DeQueue(&data)){
-		return;
+void trchar_chk(uint8_t ch, uint8_t *cmd, uint8_t *len, bool *complete){
+	if(ch == '\r'){
+		if(*len > 0){ *complete = true; *len = 0; }
+		else{ printf("\n> "); fflush(stdout); }
 	}
-	if(data == '\r'){
-		if(has_cmd){
-			switch(cmd){
-			case '?':
-				printf("\r\n? : help, q : queue, t : timer, u : UART\r\n");
-				break;
-			case 'q':
-				printf("\r\nqueue empty: %u, full: %u\r\n",
-					(unsigned)usart2_IsEmptyQueue(), (unsigned)usart2_IsFullQueue());
-				break;
-			case 't':
-				printf("\r\nTIM2 ticks: %lu\r\n", (unsigned long)timertick);
-				break;
-			case 'u':
-				printf("\r\ndropped: %lu, rearm errors: %lu, UART errors: %lu\r\n",
-					(unsigned long)usart2_queue_dropped,
-					(unsigned long)usart2_rx_rearm_errors,
-					(unsigned long)usart2_uart_errors);
-				break;
-			default:
-				printf("\r\ninvalid trace command\r\n");
-				break;
-			}
-			has_cmd = false;
-		}
-		printf("\r\n > ");
+	else if(ch == '\b'){
+		if(*len > 0){ printf("\b \b"); fflush(stdout); (*len)--; }
 	}
-	else if(data == '\b' || data == 0x7FU){
-		if(has_cmd){
-			has_cmd = false;
-			printf("\b \b");
-		}
-	}
-	else if(data >= 0x20U && data <= 0x7EU && !has_cmd){
-		cmd = data; /* 한 글자 명령만 받습니다. */
-		has_cmd = true;
-		printf("%c", data);
+	else{
+		*cmd = ch;
+		(*len)++;
+		printf("%c", ch); fflush(stdout);
 	}
 }
 
+void trcmd_chk(uint8_t cmd, bool *complete){
+	if(*complete){
+		switch(cmd){
+		case '?':
+			printf("\n? : display trace commands\nv : display version\nq : display queue status\nt : display timer status\nu : display uart status\no : trace turn on\nf : trace turn off\n");
+			break;
+		case 'v': printf("\n%s\n", APP_VERSION); break;
+		case 'q':
+			if(usart2_IsFullQueue()){ printf("\nfull\n"); }
+			if(usart2_IsEmptyQueue()){ printf("\nempty\n"); }
+			break;
+		case 't': break; /* 원문에서 구현을 비워둔 항목 */
+		case 'u': break; /* 원문에서 구현을 비워둔 항목 */
+		case 'o': is_tron = true; break;
+		case 'f': is_tron = false; break;
+		default: printf("\ninvalid trace command\n"); break;
+		}
+		*complete = false;
+		printf("\n> "); fflush(stdout);
+	}
+}
+
+void trace_process(void){
+	uint8_t data = 0;
+	static uint8_t cmd = 0;
+	static uint8_t len = 0;
+	static bool complete = false;
+
+	if(usart2_DeQueue(&data)){
+		trchar_chk(data, &cmd, &len, &complete);
+		trcmd_chk(cmd, &complete);
+	}
+	else if(is_tron){
+		printf(" USART2 queue empty : file %s on line %d\n", __FILE__, __LINE__);
+	}
+}
 void timertick_process(void){
 	static uint32_t last_tick = 0;
 	uint32_t current_tick = timertick;
