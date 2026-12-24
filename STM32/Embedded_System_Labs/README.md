@@ -13,4 +13,4 @@ NUCLEO-F411RE와 STM32 HAL을 기반으로 주변장치를 하나의 임베디�
 3. LAB 08–09: Trace 디버깅과 펌웨어 구조 개선
 4. LAB 10–10(3): Modbus 통신과 HMI 응용
 
-현재 정리된 항목: [LAB 01 — 개발 환경 구축과 Timer 기반 UART 출력](LAB_01_Project_Setup/) · [LAB 02 — GPIO Blocking 방식 LED 제어](LAB_02_Blocking_GPIO/) · [LAB 03 — Timer Interrupt 기반 LED 제어](LAB_03_Non_Blocking_Timer/) · [LAB 04 — HW 인터페이스 기반 프로젝트 구성](LAB_04_HW_Interface_Setup/). 이후 항목은 학습 순서에 따라 추가합니다.
+현재 정리된 항목: [LAB 01 — 개발 환경 구축과 Timer 기반 UART 출력](LAB_01_Project_Setup/) · [LAB 02 — GPIO Blocking 방식 LED 제어](LAB_02_Blocking_GPIO/) · [LAB 03 — Timer Interrupt 기반 LED 제어](LAB_03_Non_Blocking_Timer/) · [LAB 04 — HW 인터페이스 기반 프로젝트 구성](LAB_04_HW_Interface_Setup/) · [LAB 05 — UART Polling 송수신](LAB_05_UART_Polling/). 이후 항목은 학습 순서에 따라 추가합니다.
