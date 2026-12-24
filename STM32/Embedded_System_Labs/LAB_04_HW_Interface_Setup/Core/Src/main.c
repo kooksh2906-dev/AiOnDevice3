@@ -91,11 +91,11 @@ void timertick_process(void)
     }
   }
 }
-void LED_OnOff(uint16_t GPIO_Pin, int interval)
-{
-  /* 인자로 전달한 핀의 포트는 LD2_GPIO_Port로 고정되어 있습니다. */
-  HAL_GPIO_WritePin(LD2_GPIO_Port, GPIO_Pin, GPIO_PIN_SET);
-  HAL_Delay(interval); /* 지정 시간 동안 호출 흐름이 대기합니다. */
-  HAL_GPIO_WritePin(LD2_GPIO_Port, GPIO_Pin, GPIO_PIN_RESET);
+void LED_OnOff(uint16_t GPIO_Pin, int interval){
+	if(GPIO_Pin == LD2_Pin){
+		HAL_GPIO_WritePin(LD2_GPIO_Port, GPIO_Pin, GPIO_PIN_SET);
+		HAL_Delay(interval); /* 지정 시간 동안 호출 흐름이 대기합니다. */
+		HAL_GPIO_WritePin(LD2_GPIO_Port, GPIO_Pin, GPIO_PIN_RESET);
+	}
 }
 /* USER CODE END 4 */

@@ -12,7 +12,7 @@
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
 typedef enum{
-	ONE_SECOND_WAITING	/* 1초 이벤트가 아직 발생하지 않은 상태 */
+	ONE_SECOND_WAITING,	/* 1초 이벤트가 아직 발생하지 않은 상태 */
 	ONE_SECOND_ELAPSED	/* 1초 이벤트 처리 대기 상태 */
 } OneSecondFlag;
 /* USER CODE END PTD */

@@ -17,7 +17,7 @@ HW I/F Spec은 HW와 펌웨어가 공유하는 신호·핀 연결 조건을 이�
 ## 코드 및 설정
 
 - [main.c](Core/Src/main.c)
-  - `LED_OnOff(uint16_t GPIO_Pin, int interval)`은 LD2 포트에서 선택한 핀을 High로 설정하고 지정 시간 대기한 후 Low로 설정합니다.
+  - `LED_OnOff(uint16_t GPIO_Pin, int interval)`은 `LD2_Pin`이 전달된 경우 LD2 포트의 해당 핀을 High로 설정하고 지정 시간 대기한 후 Low로 설정합니다.
   - `USER CODE BEGIN 2`에서 `LED_OnOff(LD2_Pin, 1000)` 호출을 마친 뒤 `HAL_TIM_Base_Start_IT(&htim2)`를 시작합니다.
   - TIM2 콜백이 `timertick`을 증가시키고, 메인 루프의 `timertick_process()`가 1초 간격의 LED 토글 조건을 확인합니다.
 - [setting.md](setting.md): MCU Selector, 핀맵·Clock Tree·TIM2·NVIC 설정과 코드 생성 시 확인 사항을 정리합니다.
@@ -28,7 +28,7 @@ LAB 04 기록에 제시된 LED 함수와 초기화 호출에 LAB 03의 틱 기�
 
 `LED_OnOff()`는 `HAL_Delay(interval)`이 끝날 때까지 호출한 흐름을 대기시킵니다. 최초 호출이 TIM2 시작보다 앞에 있으므로 이 대기 동안에는 **이 코드에서 시작하는 TIM2 인터럽트가 아직 동작하지 않습니다.** 이후 메인 루프의 틱 기반 처리는 블로킹 지연 없이 조건을 확인합니다.
 
-함수의 `GPIO_Pin` 인자는 핀을 선택하지만 포트는 `LD2_GPIO_Port`로 고정되어 있어 다른 포트의 핀까지 범용 제어하는 함수는 아닙니다. `interval`은 `int`이므로 음수를 전달하지 않도록 주의합니다. 틱 방식은 메인 루프가 정확한 1000의 배수 틱을 놓치면 전환을 놓칠 수 있습니다.
+함수는 `GPIO_Pin == LD2_Pin`인 경우에만 동작하며, 그 외의 값은 아무 작업 없이 반환합니다. 포트는 `LD2_GPIO_Port`로 고정되어 있으므로 다른 포트의 핀까지 범용 제어하는 함수는 아닙니다. `interval`은 `int`이므로 음수를 전달하지 않도록 주의합니다. 틱 방식은 메인 루프가 정확한 1000의 배수 틱을 놓치면 전환을 놓칠 수 있습니다.
 
 ## 핵심 학습 포인트
 
